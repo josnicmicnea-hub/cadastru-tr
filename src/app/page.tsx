@@ -1,103 +1,144 @@
 import Image from "next/image";
+import Link from "next/link";
+import { CtaButtons } from "@/components/CtaButtons";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
+import { Marquee } from "@/components/Marquee";
+import { ServiceGrid } from "@/components/ServiceGrid";
+import { HeroShell } from "@/components/motion/HeroShell";
+import { ParallaxPhoto } from "@/components/motion/ParallaxPhoto";
+import { ProcessRail } from "@/components/motion/ProcessRail";
+import { StoryStage } from "@/components/motion/StoryStage";
+import {
+  site,
+  storyBeats,
+  workSteps,
+  homeFaqs,
+  getMapsUrl,
+  getWazeUrl,
+} from "@/lib/site-data";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <>
+      <JsonLd />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      <HeroShell>
+        <div className="hero-photo absolute inset-[-12%] will-change-transform">
+          <Image
+            src="/images/hero-field.jpg"
+            alt="Teren agricol din Teleorman, măsurat pentru cadastru"
+            fill
+            priority
+            fetchPriority="high"
+            sizes="100vw"
+            className="object-cover"
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(10_13_19/0.35)_0%,rgb(10_13_19/0.55)_45%,rgb(10_13_19/0.85)_100%)]" />
+        <div aria-hidden="true" className="plan-grid-light absolute inset-0" />
+
+        <div className="hero-copy wrap relative flex min-h-[calc(100svh-var(--header-h))] flex-col justify-end pb-16 pt-16">
+          <p className="type-eyebrow flex-wrap text-beacon">
+            <span>{site.authorization.label}</span>
+            <span className="whitespace-nowrap">{site.authorization.series}</span>
+          </p>
+          <h1 className="type-hero mt-5 max-w-5xl text-white">
+            Casa e a ta.
+            <br />
+            <span className="accent-italic text-beacon">Și în acte?</span>
+          </h1>
+          <p className="type-lead mt-6 text-white/85">
+            Cadastru, topografie și scanare laser 3D în județul Teleorman.
+            Vânzarea, moștenirea sau creditul nu se mai opresc din cauza actelor.
+          </p>
+          <CtaButtons onDark className="mt-9" />
+
+          <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/20 pt-6 text-white sm:grid-cols-3">
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Google</dt>
+              <dd className="mt-1 font-serif text-3xl">
+                {site.rating.value}
+                <span className="text-lg text-white/60"> / 5</span>
+                <span className="block font-sans text-sm text-white/60">{site.rating.count} recenzii</span>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Servicii</dt>
+              <dd className="mt-1 font-serif text-3xl">6 domenii</dd>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Program</dt>
+              <dd className="mt-1 font-serif text-xl leading-snug">L–V 09–18 · S–D 10–14</dd>
+            </div>
+          </dl>
+        </div>
+      </HeroShell>
+
+      <ServiceGrid />
+
+      <Marquee />
+
+      <StoryStage beats={storyBeats} />
+
+      <ProcessRail steps={workSteps} />
+
+      <section className="surface-paper">
+        <div className="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="type-eyebrow text-beacon">Întrebări</p>
+            <h2 className="type-h2 mt-4 text-ink">
+              Ce ne întreabă
+              <br />
+              <span className="accent-italic text-plan">oamenii des</span>
+            </h2>
+            <Link href="/intrebari-frecvente" className="btn btn-secondary mt-8">
+              Toate întrebările
+            </Link>
+          </div>
+          <FaqList items={homeFaqs} />
+        </div>
+      </section>
+
+      <section className="surface-ink relative overflow-hidden">
+        <div aria-hidden="true" className="plan-grid-light absolute inset-0" />
+        <div className="wrap relative grid items-center gap-12 py-20 sm:py-28 lg:grid-cols-2">
+          <div>
+            <p className="type-eyebrow text-beacon">Biroul</p>
+            <h2 className="type-h2 mt-4">
+              Program și
+              <br />
+              <span className="accent-italic text-beacon">locație</span>
+            </h2>
+            <p className="type-lead mt-6 text-paper/80">
+              {site.address.line1}
+              <br />
+              {site.address.city}, jud. {site.address.county}
+            </p>
+            <ul className="mt-8 max-w-sm">
+              {site.hours.map((h) => (
+                <li key={h.days} className="flex justify-between gap-4 border-b border-white/15 py-3">
+                  <span className="text-paper/75">{h.days}</span>
+                  <span className="font-semibold">{h.time}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={getMapsUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                Google Maps
+              </a>
+              <a href={getWazeUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light">
+                Waze
+              </a>
+            </div>
+          </div>
+          <ParallaxPhoto
+            src="/images/office-desk.jpg"
+            alt="Documente cadastrale pregătite pe birou"
+            className="arch aspect-[4/5] max-h-[38rem] ring-[6px] ring-paper/10"
           />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+        </div>
+      </section>
+    </>
   );
 }
