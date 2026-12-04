@@ -6,7 +6,7 @@ import { ServiceGrid } from "@/components/ServiceGrid";
 export const metadata: Metadata = {
   title: "Servicii de cadastru, topografie și scanare 3D",
   description:
-    "Cadastru și carte funciară, topografie și măsurători, scanare laser 3D, documentații juridice, consultanță imobiliară, planuri urbanistice PUD/PUZ și GIS în județul Teleorman.",
+    "Cadastru și carte funciară, topografie și măsurători, scanare laser 3D, documentații juridice, consultanță imobiliară, planuri urbanistice PUD/PUZ, GIS și certificate energetice în județul Teleorman.",
 };
 
 export default function ServiciiPage() {

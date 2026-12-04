@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaButtons } from "@/components/CtaButtons";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { TeamList } from "@/components/TeamList";
 import { PhoneLink } from "@/components/PhoneLink";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import {
@@ -127,6 +128,16 @@ export default function ContactPage() {
             {site.rating.source}: {site.rating.value} din 5, pe baza a{" "}
             {site.rating.count} recenzii. Acoperim {site.coverage}.
           </p>
+        </div>
+      </section>
+
+      <section className="wrap pb-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink">Oameni</h2>
+        <p className="mt-3 max-w-2xl text-ink-muted">
+          Puteți suna biroul sau direct persoana care vă preia lucrarea.
+        </p>
+        <div className="mt-6">
+          <TeamList />
         </div>
       </section>
     </>

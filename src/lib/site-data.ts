@@ -42,8 +42,35 @@ export const site = {
   ocpiUrl: "https://tr.ancpi.ro/contact/",
   tagline: "Casa e a ta. Și în acte?",
   description:
-    "Cadastru și intabulare în județul Teleorman. Inginer autorizat ANCPI categoria B, RO-TR-F 0066. Cadastru, topografie, scanare laser 3D, documentații juridice, consultanță imobiliară, PUD/PUZ și GIS.",
+    "Cadastru și intabulare în județul Teleorman. Inginer autorizat ANCPI categoria B, RO-TR-F 0066. Cadastru, topografie, scanare laser 3D, documentații juridice, consultanță imobiliară, PUD/PUZ, GIS și certificate energetice.",
 } as const;
+
+/** People shown on Despre and Contact. Header phone stays the firm number. */
+export type TeamMember = {
+  name: string;
+  /** ANCPI authorization line, shown exactly as verified */
+  authorization: string;
+  phoneDisplay: string;
+  phoneTel: string;
+  email: string;
+};
+
+export const team: TeamMember[] = [
+  {
+    name: site.personName,
+    authorization: `${site.authorization.label} · ${site.authorization.series}`,
+    phoneDisplay: site.phoneDisplay,
+    phoneTel: site.phoneTel,
+    email: site.email,
+  },
+  {
+    name: "Stoian Gabriel",
+    authorization: "Autorizație RO-TR-F nr. 0065 / 28.07.2015",
+    phoneDisplay: "0765 437 672",
+    phoneTel: "+40765437672",
+    email: "gabisto88@gmail.com",
+  },
+];
 
 /** WhatsApp deep link with prefilled Romanian message */
 export function getWhatsAppUrl(message?: string) {
@@ -69,7 +96,8 @@ export type ServiceSlug =
   | "scanare-laser-3d"
   | "documentatii-juridice"
   | "consultanta-imobiliara"
-  | "planuri-urbanistice-gis";
+  | "planuri-urbanistice-gis"
+  | "certificate-energetice";
 
 export type Service = {
   slug: ServiceSlug;
@@ -83,6 +111,8 @@ export type Service = {
   whenNeeded: string[];
   documents: string[];
   outcomes: string[];
+  /** Replaces the default OCPI fee sentence on the service detail page */
+  offerNote?: string;
 };
 
 /** Section intro shown above the service grid */
@@ -283,6 +313,40 @@ export const services: Service[] = [
       "Ridicare topografică suport",
     ],
   },
+  {
+    slug: "certificate-energetice",
+    title: "Certificate Energetice",
+    shortTitle: "Certificate Energetice",
+    hook: "Vânzarea sau închirierea unei clădiri se oprește fără certificat de performanță energetică.",
+    summary:
+      "Întocmim certificatul de performanță energetică pentru apartamente și case din județul Teleorman, cu clasa energetică de la A la G.",
+    tags: ["Locuințe", "Vânzare", "Închiriere", "Clădiri noi"],
+    offerNote:
+      "Oferta se dă la telefon, după tipul clădirii și actele pe care le aveți.",
+    body: [
+      "Certificatul de performanță energetică arată clasa clădirii, de la A la G, și consumul estimat pentru încălzire și apă caldă.",
+      "La vânzare sau închiriere, notarul și cumpărătorul cer de regulă certificatul valabil. Pentru construcțiile noi, el face parte din documentele de la recepție.",
+      "Certificatul are o valabilitate uzuală de 10 ani, dacă nu s-au schimbat anvelopa sau instalațiile.",
+      "Evaluăm datele din acte și situația clădirii, apoi eliberăm certificatul împreună cu recomandările de îmbunătățire.",
+    ],
+    whenNeeded: [
+      "Vindeți sau închiriați un apartament sau o casă",
+      "Notarul cere certificatul energetic pentru act",
+      "Ați finalizat o construcție nouă",
+      "Certificatul vechi a expirat sau s-au schimbat instalațiile",
+    ],
+    documents: [
+      "Act de proprietate sau extras de carte funciară",
+      "Carte de identitate a proprietarului",
+      "Releveu sau plan al imobilului, dacă există",
+      "Date despre an, încălzire și tâmplărie",
+    ],
+    outcomes: [
+      "Certificat de performanță energetică",
+      "Clasa energetică a clădirii",
+      "Recomandări de îmbunătățire",
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string): Service | undefined {
@@ -355,6 +419,11 @@ export const faqs: FaqItem[] = [
       "De regulă: actul de proprietate, cartea de identitate și, dacă există, extrasul de carte funciară. Pentru construcții noi pot fi necesare autorizația și procesul-verbal de recepție. Lista exactă depinde de tipul lucrării — o stabilim la telefon.",
   },
   {
+    question: "Faceți și certificate energetice?",
+    answer:
+      "Da. Întocmim certificatul de performanță energetică pentru apartamente și case din județul Teleorman, necesar de regulă la vânzare, închiriere sau la recepția unei construcții noi. Detaliile sunt la serviciul Certificate Energetice. Sunați și vă spunem ce acte sunt necesare.",
+  },
+  {
     question: "Lucrați și sâmbăta sau duminica?",
     answer:
       "Da. Programul cu publicul este luni–vineri 09:00–18:00 și sâmbătă–duminică 10:00–14:00. Pentru măsurători pe teren, stabilim împreună o oră potrivită.",
@@ -368,11 +437,6 @@ export const faqs: FaqItem[] = [
     question: "Cât costă o lucrare?",
     answer:
       "Prețul depinde de tipul imobilului, de suprafață, de complexitate și de actele existente. Oferta o primiți la telefon, după ce clarificăm situația. Taxele de la oficiul de cadastru sunt separate de onorariul pentru documentație.",
-  },
-  {
-    question: "Faceți și certificate energetice?",
-    answer:
-      "Nu. Certificatul de performanță energetică îl poate emite doar un auditor energetic atestat. Noi ne ocupăm de cadastru, topografie și documentațiile pentru cartea funciară. Dacă aveți nevoie de intabulare sau de un plan de situație pentru o vânzare, sunați — vă ghidăm pe partea de cadastru.",
   },
 ];
 

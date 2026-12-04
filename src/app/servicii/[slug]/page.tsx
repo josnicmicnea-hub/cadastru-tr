@@ -95,9 +95,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             Clarificați situația <span className="accent-italic text-beacon">acum</span>
           </h2>
           <p className="mt-3 max-w-2xl text-paper/75">
-            Oferta se dă la telefon, după tipul imobilului și actele pe care le
-            aveți. Taxele de la oficiul de cadastru sunt separate de onorariul
-            pentru documentație.
+            {service.offerNote ??
+              "Oferta se dă la telefon, după tipul imobilului și actele pe care le aveți. Taxele de la oficiul de cadastru sunt separate de onorariul pentru documentație."}
           </p>
           <CtaButtons onDark className="mt-8" />
         </div>

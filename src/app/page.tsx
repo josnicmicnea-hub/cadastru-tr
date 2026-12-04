@@ -11,6 +11,7 @@ import { ProcessRail } from "@/components/motion/ProcessRail";
 import { StoryStage } from "@/components/motion/StoryStage";
 import {
   site,
+  services,
   storyBeats,
   workSteps,
   homeFaqs,
@@ -65,7 +66,7 @@ export default function HomePage() {
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Servicii</dt>
-              <dd className="mt-1 font-serif text-3xl">6 domenii</dd>
+              <dd className="mt-1 font-serif text-3xl">{services.length} domenii</dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Program</dt>

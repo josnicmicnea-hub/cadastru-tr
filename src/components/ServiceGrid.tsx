@@ -10,9 +10,9 @@ type ServiceGridProps = {
 };
 
 /**
- * The six service categories as numbered cards with work-type chips.
- * The first and last cards span two columns and a call tile closes the grid,
- * so the 3-column layout fills nine cells with no gaps.
+ * Service categories as numbered cards with work-type chips.
+ * Only the first card spans two columns. With seven services the call tile
+ * fills the last cell of the 3-column grid (2 + 6 + 1).
  */
 export function ServiceGrid({ headingLevel = "h2", className = "" }: ServiceGridProps) {
   const Heading = headingLevel;
@@ -42,7 +42,7 @@ export function ServiceGrid({ headingLevel = "h2", className = "" }: ServiceGrid
         >
           {services.map((s, i) => {
             const featured = i === 0;
-            const wide = featured || i === services.length - 1;
+            const wide = featured;
             return (
               <Link
                 key={s.slug}
