@@ -295,6 +295,11 @@ body {
   padding-inline: var(--gutter);
 }
 
+/* The open mobile menu already lists both numbers, so the fixed pills would cover them */
+html[data-nav-open] .floating-contact {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn,
   .btn::before {

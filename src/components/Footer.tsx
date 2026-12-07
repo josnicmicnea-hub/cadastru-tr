@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site, services, getMapsUrl, getWazeUrl } from "@/lib/site-data";
+import { site, services, team, getMapsUrl, getWazeUrl } from "@/lib/site-data";
 import { PhoneLink } from "./PhoneLink";
 import { WhatsAppLink } from "./WhatsAppLink";
 
@@ -50,7 +50,16 @@ export function Footer() {
             {site.address.city}, jud. {site.address.county}
           </p>
           <div className="mt-3 flex flex-col gap-2 text-sm">
-            <PhoneLink className="font-semibold text-white no-underline" />
+            {team.map((person) => (
+              <PhoneLink
+                key={person.phoneTel}
+                tel={person.phoneTel}
+                label={`${person.name}, ${person.phoneDisplay}`}
+                className="font-semibold text-white no-underline"
+              >
+                {person.name} · {person.phoneDisplay}
+              </PhoneLink>
+            ))}
             <WhatsAppLink className="text-paper/90 no-underline hover:text-white" />
             <a
               href={`mailto:${site.email}`}
@@ -80,7 +89,8 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="wrap border-t border-white/10 pt-4 pb-40 text-center text-xs text-paper/50 md:pb-4">
+      {/* Extra bottom padding clears the two call pills plus WhatsApp on small screens */}
+      <div className="wrap border-t border-white/10 pt-4 pb-56 text-center text-xs text-paper/50 md:pb-4">
         © {new Date().getFullYear()} {site.legalName}. Cadastru și intabulare · Județul Teleorman.
       </div>
     </footer>

@@ -7,13 +7,14 @@ import { PhoneLink } from "@/components/PhoneLink";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import {
   site,
+  team,
   getMapsUrl,
   getWazeUrl,
 } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${site.brand}: ${site.phoneDisplay}, ${site.address.line1}, ${site.address.city}. Program L–V 09–18, S–D 10–14.`,
+  description: `Contact ${site.brand}: ${team.map((person) => person.phoneDisplay).join(" și ")}, ${site.address.line1}, ${site.address.city}. Program ${site.hoursShort}.`,
 };
 
 export default function ContactPage() {
@@ -33,11 +34,22 @@ export default function ContactPage() {
             <h2 className="font-serif text-xl font-semibold text-ink">
               Telefon și mesaje
             </h2>
-            <div className="mt-3 flex flex-col gap-2 text-lg">
-              <PhoneLink
-                showIcon
-                className="font-semibold text-signal no-underline"
-              />
+            <div className="mt-3 flex flex-col gap-3 text-lg">
+              {/* Both direct lines, same people as the list further down */}
+              {team.map((person) => (
+                <PhoneLink
+                  key={person.phoneTel}
+                  tel={person.phoneTel}
+                  label={`${person.name}, ${person.phoneDisplay}`}
+                  showIcon
+                  className="font-semibold text-signal no-underline"
+                >
+                  <span>
+                    <span className="block text-sm font-medium text-ink-muted">{person.name}</span>
+                    {person.phoneDisplay}
+                  </span>
+                </PhoneLink>
+              ))}
               <WhatsAppLink className="font-semibold text-plan no-underline" />
               <a
                 href={`mailto:${site.email}`}

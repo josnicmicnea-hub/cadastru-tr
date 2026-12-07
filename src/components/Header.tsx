@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useId, useState } from "react";
-import { site, services } from "@/lib/site-data";
+import { useEffect, useId, useState } from "react";
+import { site, services, team } from "@/lib/site-data";
 import { PhoneIcon } from "./Icons";
 import { PhoneLink } from "./PhoneLink";
 
@@ -16,7 +16,7 @@ const mainLinks = [
 ] as const;
 
 /**
- * Sticky site header: brand + phone always visible; one nav tree with mobile disclosure.
+ * Sticky site header: brand plus both direct lines; one nav tree with mobile disclosure.
  */
 export function Header() {
   const pathname = usePathname();
@@ -27,6 +27,12 @@ export function Header() {
     href === "/"
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
+
+  /* Lets the floating call buttons step aside while this menu covers them */
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-nav-open", open);
+    return () => document.documentElement.removeAttribute("data-nav-open");
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-md">
@@ -58,11 +64,21 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop phone CTA — never animated away */}
-        <PhoneLink className="btn btn-primary max-md:!hidden !min-h-0 px-4 py-2 text-sm">
-          <PhoneIcon className="h-4 w-4" />
-          {site.phoneDisplay}
-        </PhoneLink>
+        {/* Both lines from md up, where the floating buttons hide. Names appear only once the nav has room. */}
+        <div className="hidden shrink-0 flex-col items-end gap-1 md:flex">
+          {team.map((person) => (
+            <PhoneLink
+              key={person.phoneTel}
+              tel={person.phoneTel}
+              label={`${person.name}, ${person.phoneDisplay}`}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold leading-none text-ink no-underline hover:text-signal"
+            >
+              <PhoneIcon className="h-3.5 w-3.5" />
+              <span className="hidden font-medium text-ink-muted min-[1200px]:inline">{person.name}</span>
+              <span>{person.phoneDisplay}</span>
+            </PhoneLink>
+          ))}
+        </div>
 
         {/* Mobile menu toggle */}
         <button
@@ -109,7 +125,18 @@ export function Header() {
                 {s.shortTitle}
               </Link>
             ))}
-            <PhoneLink className="btn btn-primary mt-3">{site.phoneDisplay}</PhoneLink>
+            <div className="mt-3 flex flex-col gap-2">
+              {team.map((person) => (
+                <PhoneLink
+                  key={person.phoneTel}
+                  tel={person.phoneTel}
+                  label={`${person.name}, ${person.phoneDisplay}`}
+                  className="btn btn-primary"
+                >
+                  {person.name} · {person.phoneDisplay}
+                </PhoneLink>
+              ))}
+            </div>
           </nav>
         </div>
       ) : null}

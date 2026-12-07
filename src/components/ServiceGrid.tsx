@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
 import { PhoneLink } from "@/components/PhoneLink";
-import { services, servicesIntro, site } from "@/lib/site-data";
+import { services, servicesIntro, team } from "@/lib/site-data";
 
 type ServiceGridProps = {
   /** Page h1 on /servicii, h2 on the homepage */
@@ -101,7 +101,18 @@ export function ServiceGrid({ headingLevel = "h2", className = "" }: ServiceGrid
             <p className="type-h3">Nu știți ce lucrare vă trebuie?</p>
             <div className="mt-6">
               <p className="text-white/85">Spuneți-ne situația la telefon. Vă spunem ce documentație se potrivește.</p>
-              <PhoneLink className="btn btn-light mt-5">Sună · {site.phoneDisplay}</PhoneLink>
+              <div className="mt-5 flex flex-col items-start gap-2">
+                {team.map((person) => (
+                  <PhoneLink
+                    key={person.phoneTel}
+                    tel={person.phoneTel}
+                    label={`${person.name}, ${person.phoneDisplay}`}
+                    className="btn btn-light"
+                  >
+                    {person.name} · {person.phoneDisplay}
+                  </PhoneLink>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>

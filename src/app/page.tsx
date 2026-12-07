@@ -50,12 +50,13 @@ export default function HomePage() {
             <span className="accent-italic text-beacon">Și în acte?</span>
           </h1>
           <p className="type-lead mt-6 text-white/85">
-            Cadastru, topografie și scanare laser 3D în județul Teleorman.
+            Cadastru, topografie și identificare de terenuri în județul Teleorman.
             Vânzarea, moștenirea sau creditul nu se mai opresc din cauza actelor.
           </p>
           <CtaButtons onDark className="mt-9" />
 
-          <dl className="mt-12 grid max-w-3xl grid-cols-2 gap-6 border-t border-white/20 pt-6 text-white sm:grid-cols-3">
+          {/* Narrow on phones so the fixed call pills do not cover the hours */}
+          <dl className="mt-12 grid max-w-[11rem] grid-cols-1 gap-4 border-t border-white/20 pt-6 text-white sm:max-w-3xl sm:grid-cols-3 sm:gap-6">
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Google</dt>
               <dd className="mt-1 font-serif text-3xl">
@@ -66,11 +67,14 @@ export default function HomePage() {
             </div>
             <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Servicii</dt>
-              <dd className="mt-1 font-serif text-3xl">{services.length} domenii</dd>
+              <dd className="mt-1 font-serif text-3xl leading-none">
+                {services.length}
+                <span className="mt-1 block font-sans text-base font-medium text-white/70">domenii</span>
+              </dd>
             </div>
-            <div className="col-span-2 sm:col-span-1">
+            <div>
               <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-white/60">Program</dt>
-              <dd className="mt-1 font-serif text-xl leading-snug">L–V 09–18 · S–D 10–14</dd>
+              <dd className="mt-1 font-serif text-xl leading-snug">{site.hoursShort}</dd>
             </div>
           </dl>
         </div>
@@ -133,10 +137,11 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+          {/* Real ground-floor facade; 4:3 matches the photo so the firm sign stays in frame */}
           <ParallaxPhoto
-            src="/images/office-desk.jpg"
-            alt="Documente cadastrale pregătite pe birou"
-            className="arch aspect-[4/5] max-h-[38rem] ring-[6px] ring-paper/10"
+            src="/images/birou-parter.jpg"
+            alt="Sediul Eurocad Holding, parter, Alexandria"
+            className="aspect-[4/3] w-full max-h-[38rem] ring-[6px] ring-paper/10"
           />
         </div>
       </section>

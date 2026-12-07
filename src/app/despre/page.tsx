@@ -79,7 +79,7 @@ export default function DesprePage() {
             </h2>
             <p className="mt-3 max-w-2xl text-ink-muted">
               Nu facem studii geotehnice. Ne ocupăm de cadastru, topografie,
-              scanare laser 3D, documentații juridice, consultanță imobiliară,
+              identificare și trasare terenuri, documentații juridice, consultanță imobiliară,
               PUD/PUZ, GIS și certificate energetice. Dacă situația
               dumneavoastră cere și alte specialități, vă spunem clar unde se
               oprește rolul nostru.

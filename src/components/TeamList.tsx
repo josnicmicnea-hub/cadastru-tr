@@ -2,7 +2,7 @@ import { team } from "@/lib/site-data";
 
 /**
  * Authorized people with their own phone and email.
- * The header and WhatsApp stay on the firm number.
+ * Header, footer, and call buttons use the same two numbers.
  */
 export function TeamList() {
   return (

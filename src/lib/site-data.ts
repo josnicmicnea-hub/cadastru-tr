@@ -4,7 +4,7 @@
  */
 
 export const site = {
-  brand: "Cadastru Popescu",
+  brand: "Eurocad Holding",
   legalName: "Popescu Alexandru Ciprian PFA",
   personName: "Popescu Alexandru",
   authorization: {
@@ -34,15 +34,27 @@ export const site = {
     lng: 25.3374,
   },
   hours: [
-    { days: "Luni – Vineri", time: "09:00 – 18:00" },
-    { days: "Sâmbătă – Duminică", time: "10:00 – 14:00" },
+    {
+      days: "Luni – Vineri",
+      time: "09:00 – 16:00",
+      /* Fixed interval, safe to publish in structured data */
+      opens: "09:00",
+      closes: "16:00",
+      daysOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    },
+    {
+      days: "Sâmbătă – Duminică",
+      time: "Avem program flexibil",
+    },
   ],
+  /** Tight hours line for the hero stat and meta descriptions */
+  hoursShort: "L–V 09–16 · S–D program flexibil",
   coverage:
     "Alexandria, Roșiorii de Vede, Turnu Măgurele, Zimnicea, Videle și comunele din județul Teleorman",
   ocpiUrl: "https://tr.ancpi.ro/contact/",
   tagline: "Casa e a ta. Și în acte?",
   description:
-    "Cadastru și intabulare în județul Teleorman. Inginer autorizat ANCPI categoria B, RO-TR-F 0066. Cadastru, topografie, scanare laser 3D, documentații juridice, consultanță imobiliară, PUD/PUZ, GIS și certificate energetice.",
+    "Cadastru și intabulare în județul Teleorman. Inginer autorizat ANCPI categoria B, RO-TR-F 0066. Cadastru, topografie, identificare și trasare terenuri, documentații juridice, consultanță imobiliară, PUD/PUZ, GIS și certificate energetice.",
 } as const;
 
 /** People shown on Despre and Contact. Header phone stays the firm number. */
@@ -93,7 +105,7 @@ export function getWazeUrl() {
 export type ServiceSlug =
   | "cadastru-carte-funciara"
   | "topografie-masuratori"
-  | "scanare-laser-3d"
+  | "identificare-trasare-terenuri"
   | "documentatii-juridice"
   | "consultanta-imobiliara"
   | "planuri-urbanistice-gis"
@@ -120,7 +132,7 @@ export const servicesIntro = {
   eyebrow: "Servicii",
   title: "Tot ce aveți nevoie",
   titleAccent: "într-un singur loc",
-  lead: "De la măsurători topografice de precizie până la scanare laser 3D de ultimă generație – soluții complete pentru orice necesitate legată de proprietăți și terenuri.",
+  lead: "De la măsurători topografice de precizie până la identificarea și trasarea terenurilor în baza actelor – soluții complete pentru orice necesitate legată de proprietăți și terenuri.",
 } as const;
 
 /** Old service URLs, kept alive through redirects in next.config.ts */
@@ -130,6 +142,8 @@ export const legacyServiceSlugs: Record<string, ServiceSlug> = {
   actualizare: "cadastru-carte-funciara",
   topografie: "topografie-masuratori",
   "trasare-limite": "topografie-masuratori",
+  /* Former laser-scanning page; the firm does not offer that service */
+  "scanare-laser-3d": "identificare-trasare-terenuri",
 };
 
 export const services: Service[] = [
@@ -197,33 +211,34 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: "scanare-laser-3d",
-    title: "Scanare Laser 3D",
-    shortTitle: "Scanare Laser 3D",
-    hook: "Geometria exactă a clădirii, capturată în câteva ore, nu în câteva săptămâni.",
+    slug: "identificare-trasare-terenuri",
+    title: "Identificare și trasare terenuri",
+    shortTitle: "Identificare și trasare terenuri",
+    hook: "Actele spun unde este terenul. Pe teren, limitele trebuie puse la locul lor.",
     summary:
-      "Tehnologie de vârf pentru capturarea precisă a geometriei obiectelor, clădirilor și infrastructurii. Generăm nori de puncte de înaltă densitate, modele 3D și planuri de releveu pentru proiecte complexe.",
-    tags: ["Nori de puncte", "Modele BIM", "Relevee clădiri", "As-built"],
+      "Identificare și trasare terenuri în baza actelor și cărților funciare, însoțite de proces-verbal de trasare.",
+    tags: ["Identificare teren", "Trasare limite", "Proces-verbal"],
     body: [
-      "Scanerul laser 3D înregistrează milioane de puncte pe secundă și redă fidel fațade, structuri, instalații și teren.",
-      "Din norul de puncte obținem relevee, secțiuni, modele 3D și modele BIM pe care proiectantul le poate folosi direct.",
-      "Metoda este potrivită pentru clădiri vechi, monumente, hale industriale și verificări as-built după execuție.",
+      "Identificăm terenul după actele de proprietate și după cartea funciară: poziție, vecinătăți și suprafață, așa cum sunt înscrise.",
+      "După identificare, trasăm limitele pe teren și le materializăm, ca să coincidă cu ceea ce scrie în acte.",
+      "Lucrarea se încheie cu proces-verbal de trasare, documentul care consemnează limitele identificate și punctele materializate.",
     ],
     whenNeeded: [
-      "Renovați sau consolidați o clădire fără planuri actuale",
-      "Proiectantul cere un model BIM al construcției existente",
-      "Verificați execuția față de proiect (as-built)",
-      "Documentați o fațadă, un monument sau o structură complexă",
+      "Nu știți exact unde se află terenul din act sau din cartea funciară",
+      "Vreți limitele puse pe teren înainte să construiți sau să îngrădiți",
+      "Vecinii sau notarul cer proces-verbal de trasare",
+      "Cumpărați un teren și vreți să vedeți limitele înainte de semnarea actului",
     ],
     documents: [
-      "Acordul proprietarului pentru acces în imobil",
-      "Planuri existente, dacă există",
-      "Cerințele proiectantului (format, nivel de detaliu)",
+      "Act de proprietate (contract, titlu, certificat de moștenitor)",
+      "Carte funciară sau extras, dacă există număr cadastral",
+      "Carte de identitate a proprietarului",
+      "Schițe sau planuri mai vechi, dacă le aveți",
     ],
     outcomes: [
-      "Nor de puncte de înaltă densitate",
-      "Model 3D sau BIM, la cerere",
-      "Planuri de releveu, secțiuni și fațade",
+      "Teren identificat în baza actelor și a cărții funciare",
+      "Limite trasate și materializate pe teren",
+      "Proces-verbal de trasare",
     ],
   },
   {
@@ -426,7 +441,7 @@ export const faqs: FaqItem[] = [
   {
     question: "Lucrați și sâmbăta sau duminica?",
     answer:
-      "Da. Programul cu publicul este luni–vineri 09:00–18:00 și sâmbătă–duminică 10:00–14:00. Pentru măsurători pe teren, stabilim împreună o oră potrivită.",
+      "Da. La birou, programul cu publicul este luni–vineri 09:00–16:00. Sâmbăta și duminica avem program flexibil. Pentru măsurători pe teren, stabilim împreună o oră potrivită.",
   },
   {
     question: "Acoperiți tot județul Teleorman?",

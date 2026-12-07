@@ -1,4 +1,4 @@
-import { site, getMapsUrl } from "@/lib/site-data";
+import { site, team, getMapsUrl } from "@/lib/site-data";
 
 /**
  * ProfessionalService structured data for homepage and contact.
@@ -12,7 +12,7 @@ export function JsonLd() {
     alternateName: site.legalName,
     description: site.description,
     url: "https://cadastru-popescu.ro",
-    telephone: site.phoneTel,
+    telephone: team.map((person) => person.phoneTel),
     email: site.email,
     image: "/images/hero-field.jpg",
     address: {
@@ -28,20 +28,19 @@ export function JsonLd() {
       latitude: site.address.lat,
       longitude: site.address.lng,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "09:00",
-        closes: "18:00",
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Saturday", "Sunday"],
-        opens: "10:00",
-        closes: "14:00",
-      },
-    ],
+    /* Weekend hours are flexible, so only the fixed weekday interval is published */
+    openingHoursSpecification: site.hours.flatMap((slot) =>
+      "opens" in slot
+        ? [
+            {
+              "@type": "OpeningHoursSpecification",
+              dayOfWeek: slot.daysOfWeek,
+              opens: slot.opens,
+              closes: slot.closes,
+            },
+          ]
+        : [],
+    ),
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Județul Teleorman",
